@@ -1,0 +1,16 @@
+# Maven / Java
+**/target/
+**/build/
+**/build-error.log
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
