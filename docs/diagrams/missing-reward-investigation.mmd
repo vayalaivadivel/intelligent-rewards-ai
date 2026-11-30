@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor User as Operations User
+    participant UI as React Portal
+    participant Kong as Kong Gateway
+    participant Agent as AI Investigation Agent
+    participant TS as Transaction Service
+    participant RS as Reward Service
+    participant RAG as RAG Service
+    participant LLM as OpenAI
+
+    User->>UI: Investigate missing reward
+    UI->>Kong: Submit transaction ID
+    Kong->>Agent: Investigation request
+
+    Agent->>TS: Retrieve transaction details
+    TS-->>Agent: Transaction evidence
+
+    Agent->>RS: Retrieve reward processing result
+    RS-->>Agent: Reward evaluation evidence
+
+    Agent->>RAG: Search campaign and reward policies
+    RAG-->>Agent: Relevant policy passages and citations
+
+    Agent->>LLM: Analyze evidence and policy context
+    LLM-->>Agent: Investigation explanation
+
+    Agent-->>Kong: Root cause, evidence and recommendation
+    Kong-->>UI: Investigation response
+    UI-->>User: Display investigation report

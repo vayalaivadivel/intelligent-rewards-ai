@@ -1,0 +1,62 @@
+flowchart TB
+    USER["Operations User"]
+    UI["React + TypeScript Portal"]
+
+    subgraph AWS["AWS Cloud - ap-south-2"]
+        ALB["Application Load Balancer"]
+        KONG["Kong API Gateway"]
+
+        subgraph BACKEND["Java 21 - Spring Boot Microservices"]
+            TS["Transaction Service"]
+            RS["Reward Service"]
+            CS["Customer Service"]
+        end
+
+        subgraph AI["Python - FastAPI AI Services"]
+            AGENT["Rewards Investigation Agent"]
+            RAG["RAG Service"]
+            LLM["OpenAI API"]
+        end
+
+        subgraph DATA["Data and Messaging"]
+            PG[("PostgreSQL + pgvector")]
+            KAFKA[("Apache Kafka")]
+            S3[("Amazon S3 - Policy Documents")]
+        end
+    end
+
+    USER --> UI
+    UI --> ALB
+    ALB --> KONG
+
+    KONG --> TS
+    KONG --> RS
+    KONG --> CS
+    KONG --> AGENT
+
+    TS <--> PG
+    RS <--> PG
+    CS <--> PG
+
+    TS --> KAFKA
+    RS --> KAFKA
+
+    AGENT --> TS
+    AGENT --> RS
+    AGENT --> RAG
+
+    RAG --> PG
+    RAG --> S3
+    AGENT <--> LLM
+
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef gateway fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef ai fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef data fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+    class USER,UI frontend
+    class ALB,KONG gateway
+    class TS,RS,CS backend
+    class AGENT,RAG,LLM ai
+    class PG,KAFKA,S3 data
