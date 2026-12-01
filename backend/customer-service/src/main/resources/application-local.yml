@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${CUSTOMER_DB_URL:jdbc:postgresql://localhost:5432/intelligent_rewards_customer}
+    username: rewards_customer_app
+    password: vadivel
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
