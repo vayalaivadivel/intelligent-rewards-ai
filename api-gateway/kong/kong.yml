@@ -1,18 +1,52 @@
 _format_version: "3.0"
 
 services:
+  # Transaction Service
   - name: transaction-service-local
     url: http://host.docker.internal:8080
-
     routes:
       - name: transaction-route-local
         paths:
           - /api/v1/transactions
         strip_path: false
 
+  # Customer Service
+  - name: customer-service-local
+    url: http://host.docker.internal:8081
+    routes:
+      - name: customer-route-local
+        paths:
+          - /api/v1/customers
+        strip_path: false
+
+  # Reward Service
+  - name: reward-service-local
+    url: http://host.docker.internal:8082
+    routes:
+      - name: reward-route-local
+        paths:
+          - /api/v1/rewards
+        strip_path: false
+
 plugins:
   - name: rate-limiting
     service: transaction-service-local
+    config:
+      minute: 100
+      policy: local
+      limit_by: ip
+      fault_tolerant: true
+
+  - name: rate-limiting
+    service: customer-service-local
+    config:
+      minute: 100
+      policy: local
+      limit_by: ip
+      fault_tolerant: true
+
+  - name: rate-limiting
+    service: reward-service-local
     config:
       minute: 100
       policy: local

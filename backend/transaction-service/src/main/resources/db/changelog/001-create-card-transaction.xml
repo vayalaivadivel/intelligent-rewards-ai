@@ -1,69 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<databaseChangeLog
-        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="
-            http://www.liquibase.org/xml/ns/dbchangelog
-            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
-
-    <changeSet id="001-create-card-transaction" author="vayalai">
-        <createTable tableName="card_transaction">
-            <column name="id" type="UUID">
-                <constraints primaryKey="true"
-                             primaryKeyName="pk_card_transaction"
-                             nullable="false"/>
-            </column>
-
-            <column name="transaction_reference" type="VARCHAR(64)">
-                <constraints nullable="false" unique="true"
-                             uniqueConstraintName="uk_transaction_reference"/>
-            </column>
-
-            <column name="card_network" type="VARCHAR(20)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="merchant_id" type="VARCHAR(64)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="merchant_name" type="VARCHAR(150)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="transaction_amount" type="DECIMAL(19,2)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="currency" type="VARCHAR(3)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="transaction_status" type="VARCHAR(20)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="reward_status" type="VARCHAR(20)">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="transaction_timestamp" type="TIMESTAMP WITH TIME ZONE">
-                <constraints nullable="false"/>
-            </column>
-
-            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-
-        <createIndex tableName="card_transaction"
-                     indexName="idx_transaction_merchant">
-            <column name="merchant_id"/>
-        </createIndex>
-
-        <createIndex tableName="card_transaction"
-                     indexName="idx_transaction_reward_status">
-            <column name="reward_status"/>
-        </createIndex>
-    </changeSet>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="             http://www.liquibase.org/xml/ns/dbchangelog             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+  <changeSet id="001-create-card-transaction" author="vayalai">
+    <createTable tableName="card_transaction">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" primaryKeyName="pk_card_transaction" nullable="false"/>
+      </column>
+      <column name="transaction_reference" type="VARCHAR(64)">
+        <constraints nullable="false" unique="true" uniqueConstraintName="uk_transaction_reference"/>
+      </column>
+      <column name="card_network" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="merchant_id" type="VARCHAR(64)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="merchant_name" type="VARCHAR(150)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="transaction_amount" type="DECIMAL(19,2)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="currency" type="VARCHAR(3)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="transaction_status" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="reward_status" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="transaction_timestamp" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+    <createIndex tableName="card_transaction" indexName="idx_transaction_merchant">
+      <column name="merchant_id"/>
+    </createIndex>
+    <createIndex tableName="card_transaction" indexName="idx_transaction_reward_status">
+      <column name="reward_status"/>
+    </createIndex>
+  </changeSet>
 </databaseChangeLog>

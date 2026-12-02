@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <changeSet id="001-create-reward-table" author="intelligent-rewards-ai">
+
+        <createTable tableName="reward">
+
+            <column name="id" type="UUID">
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="pk_reward"/>
+            </column>
+
+            <column name="reward_reference" type="VARCHAR(30)">
+                <constraints nullable="false"
+                             unique="true"
+                             uniqueConstraintName="uk_reward_reference"/>
+            </column>
+
+            <column name="transaction_id" type="UUID">
+                <constraints nullable="false"
+                             unique="true"
+                             uniqueConstraintName="uk_reward_transaction"/>
+            </column>
+
+            <column name="customer_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="transaction_amount" type="NUMERIC(19,2)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="currency" type="VARCHAR(3)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="points_earned" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="reward_status" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <createIndex tableName="reward" indexName="idx_reward_customer_id">
+            <column name="customer_id"/>
+        </createIndex>
+
+        <createIndex tableName="reward" indexName="idx_reward_status">
+            <column name="reward_status"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>
