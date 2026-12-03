@@ -6,12 +6,16 @@ import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.UUID;
 
 public record CreateTransactionRequest(
 
         @NotBlank
         @Size(max = 64)
         String transactionReference,
+
+        @NotNull
+        UUID customerId,
 
         @NotNull
         CardNetwork cardNetwork,
@@ -30,7 +34,8 @@ public record CreateTransactionRequest(
         BigDecimal transactionAmount,
 
         @NotBlank
-        @Pattern(regexp = "^[A-Z]{3}$", message = "Currency must be a 3-letter uppercase code")
+        @Pattern(regexp = "^[A-Z]{3}$",
+                message = "Currency must be a 3-letter uppercase code")
         String currency,
 
         @NotNull

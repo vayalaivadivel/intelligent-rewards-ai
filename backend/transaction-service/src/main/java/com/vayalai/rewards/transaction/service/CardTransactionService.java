@@ -32,6 +32,7 @@ public class CardTransactionService {
 
         CardTransaction transaction = new CardTransaction(
                 request.transactionReference(),
+                request.customerId(),
                 request.cardNetwork(),
                 request.merchantId(),
                 request.merchantName(),
@@ -69,6 +70,7 @@ public class CardTransactionService {
         return new TransactionResponse(
                 transaction.getId(),
                 transaction.getTransactionReference(),
+                transaction.getCustomerId(),
                 transaction.getCardNetwork(),
                 transaction.getMerchantId(),
                 transaction.getMerchantName(),

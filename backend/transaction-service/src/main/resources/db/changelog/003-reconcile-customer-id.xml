@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <!-- Ensure customer_id exists -->
+    <changeSet id="004-ensure-transaction-customer-id"
+               author="vayalai">
+
+        <sql>
+            ALTER TABLE card_transaction
+                ADD COLUMN IF NOT EXISTS customer_id UUID;
+        </sql>
+
+    </changeSet>
+
+    <!-- Ensure customer index exists -->
+    <changeSet id="005-ensure-transaction-customer-index"
+               author="vayalai">
+
+        <sql>
+            CREATE INDEX IF NOT EXISTS idx_transaction_customer
+                ON card_transaction (customer_id);
+        </sql>
+
+    </changeSet>
+
+</databaseChangeLog>

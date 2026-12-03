@@ -1,6 +1,7 @@
 package com.vayalai.rewards.transaction.entity;
 
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
@@ -15,6 +16,9 @@ public class CardTransaction {
 
     @Column(name = "transaction_reference", nullable = false, unique = true, length = 64)
     private String transactionReference;
+
+    @Column(name = "customer_id")
+    private UUID customerId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "card_network", nullable = false, length = 20)
@@ -51,6 +55,7 @@ public class CardTransaction {
 
     public CardTransaction(
             String transactionReference,
+            UUID customerId,
             CardNetwork cardNetwork,
             String merchantId,
             String merchantName,
@@ -61,6 +66,7 @@ public class CardTransaction {
             Instant transactionTimestamp) {
 
         this.transactionReference = transactionReference;
+        this.customerId = customerId;
         this.cardNetwork = cardNetwork;
         this.merchantId = merchantId;
         this.merchantName = merchantName;
@@ -78,6 +84,10 @@ public class CardTransaction {
 
     public String getTransactionReference() {
         return transactionReference;
+    }
+
+    public UUID getCustomerId() {
+        return customerId;
     }
 
     public CardNetwork getCardNetwork() {

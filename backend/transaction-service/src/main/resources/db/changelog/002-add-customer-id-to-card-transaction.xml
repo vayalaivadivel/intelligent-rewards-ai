@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <!-- Add customer_id when it does not exist -->
+    <changeSet id="002-add-customer-id-to-card-transaction"
+               author="vayalai">
+
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <tableExists
+                    schemaName="public"
+                    tableName="card_transaction"/>
+            <not>
+                <columnExists
+                        schemaName="public"
+                        tableName="card_transaction"
+                        columnName="customer_id"/>
+            </not>
+        </preConditions>
+
+        <addColumn
+                schemaName="public"
+                tableName="card_transaction">
+            <column name="customer_id" type="UUID"/>
+        </addColumn>
+
+    </changeSet>
+
+    <!-- Create customer index when it does not exist -->
+    <changeSet id="003-create-transaction-customer-index"
+               author="vayalai">
+
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <tableExists
+                    schemaName="public"
+                    tableName="card_transaction"/>
+            <columnExists
+                    schemaName="public"
+                    tableName="card_transaction"
+                    columnName="customer_id"/>
+            <not>
+                <indexExists
+                        schemaName="public"
+                        tableName="card_transaction"
+                        indexName="idx_transaction_customer"/>
+            </not>
+        </preConditions>
+
+        <createIndex
+                schemaName="public"
+                tableName="card_transaction"
+                indexName="idx_transaction_customer">
+            <column name="customer_id"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>

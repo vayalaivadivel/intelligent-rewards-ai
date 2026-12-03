@@ -11,6 +11,7 @@ import java.util.UUID;
 public record TransactionResponse(
         UUID id,
         String transactionReference,
+        UUID customerId,
         CardNetwork cardNetwork,
         String merchantId,
         String merchantName,

@@ -1,3 +1,4 @@
+
 package com.vayalai.rewards.transaction;
 
 import org.junit.jupiter.api.Test;
@@ -22,6 +23,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 class TransactionServiceApplicationTests {
 
+    private static final String CUSTOMER_ID =
+            "290da5ea-fb67-4648-99a6-fa035dd967cb";
+
     @Autowired
     private MockMvc mockMvc;
 
@@ -39,6 +43,7 @@ class TransactionServiceApplicationTests {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.transactionReference").value(reference))
+                .andExpect(jsonPath("$.customerId").value(CUSTOMER_ID))
                 .andExpect(jsonPath("$.cardNetwork").value("MASTERCARD"))
                 .andExpect(jsonPath("$.transactionAmount").value(5000.00))
                 .andExpect(jsonPath("$.currency").value("INR"))
@@ -68,7 +73,8 @@ class TransactionServiceApplicationTests {
         mockMvc.perform(get("/api/v1/transactions/{id}", transactionId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(transactionId))
-                .andExpect(jsonPath("$.transactionReference").value(reference));
+                .andExpect(jsonPath("$.transactionReference").value(reference))
+                .andExpect(jsonPath("$.customerId").value(CUSTOMER_ID));
     }
 
     @Test
@@ -82,7 +88,8 @@ class TransactionServiceApplicationTests {
 
         mockMvc.perform(get("/api/v1/transactions/reference/{reference}", reference))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.transactionReference").value(reference));
+                .andExpect(jsonPath("$.transactionReference").value(reference))
+                .andExpect(jsonPath("$.customerId").value(CUSTOMER_ID));
     }
 
     @Test
@@ -109,10 +116,34 @@ class TransactionServiceApplicationTests {
         String request = """
                 {
                   "transactionReference": "%s",
+                  "customerId": "%s",
                   "cardNetwork": "MASTERCARD",
                   "merchantId": "MERCHANT-1001",
                   "merchantName": "Demo Electronics",
                   "transactionAmount": 0.00,
+                  "currency": "INR",
+                  "transactionStatus": "APPROVED",
+                  "transactionTimestamp": "2026-11-30T10:00:00Z"
+                }
+                """.formatted(reference, CUSTOMER_ID);
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldRejectMissingCustomerId() throws Exception {
+        String reference = "TXN-" + UUID.randomUUID();
+
+        String request = """
+                {
+                  "transactionReference": "%s",
+                  "cardNetwork": "MASTERCARD",
+                  "merchantId": "MERCHANT-1001",
+                  "merchantName": "Demo Electronics",
+                  "transactionAmount": 5000.00,
                   "currency": "INR",
                   "transactionStatus": "APPROVED",
                   "transactionTimestamp": "2026-11-30T10:00:00Z"
@@ -129,6 +160,7 @@ class TransactionServiceApplicationTests {
         return """
                 {
                   "transactionReference": "%s",
+                  "customerId": "%s",
                   "cardNetwork": "MASTERCARD",
                   "merchantId": "MERCHANT-1001",
                   "merchantName": "Demo Electronics",
@@ -137,6 +169,6 @@ class TransactionServiceApplicationTests {
                   "transactionStatus": "APPROVED",
                   "transactionTimestamp": "2026-11-30T10:00:00Z"
                 }
-                """.formatted(reference);
+                """.formatted(reference, CUSTOMER_ID);
     }
 }
