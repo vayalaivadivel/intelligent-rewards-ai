@@ -1,19 +1,30 @@
 
 package com.vayalai.rewards.transaction;
 
+import com.vayalai.rewards.transaction.dto.CreateTransactionRequest;
+import com.vayalai.rewards.transaction.entity.*;
+import com.vayalai.rewards.transaction.repository.CardTransactionRepository;
+import com.vayalai.rewards.transaction.repository.OutboxEventRepository;
+import com.vayalai.rewards.transaction.service.CardTransactionService;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-
+import com.vayalai.rewards.transaction.entity.OutboxEvent;
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -25,6 +36,14 @@ class TransactionServiceApplicationTests {
 
     private static final String CUSTOMER_ID =
             "290da5ea-fb67-4648-99a6-fa035dd967cb";
+    @Autowired
+    private CardTransactionRepository transactionRepository;
+
+    @MockitoSpyBean
+    private OutboxEventRepository outboxEventRepository;
+
+    @Autowired
+    private CardTransactionService cardTransactionService;  
 
     @Autowired
     private MockMvc mockMvc;
@@ -170,5 +189,101 @@ class TransactionServiceApplicationTests {
                   "transactionTimestamp": "2026-11-30T10:00:00Z"
                 }
                 """.formatted(reference, CUSTOMER_ID);
+
+
     }
+
+    @Test
+    void shouldCreateOutboxEventForApprovedTransaction() throws Exception {
+
+        String reference = "TXN-" + UUID.randomUUID();
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(validRequest(reference)))
+                .andExpect(status().isCreated());
+
+        CardTransaction transaction = transactionRepository
+                .findByTransactionReference(reference)
+                .orElseThrow();
+
+        assertEquals("APPROVED", transaction.getTransactionStatus().name());
+        assertEquals("PENDING", transaction.getRewardStatus().name());
+
+        OutboxEvent event = outboxEventRepository.findAll()
+                .stream()
+                .filter(e -> e.getAggregateId().equals(transaction.getId()))
+                .findFirst()
+                .orElseThrow();
+
+        assertEquals("TransactionApproved", event.getEventType());
+        assertEquals(
+                "transaction.approved.v1-local",
+                event.getTopic()
+        );
+        assertEquals(OutboxEventStatus.PENDING, event.getStatus());
+        assertEquals(0, event.getAttempts());
+    }
+
+    @Test
+    void shouldNotCreateOutboxEventForDeclinedTransaction() throws Exception {
+
+        String reference = "TXN-" + UUID.randomUUID();
+
+        String request = validRequest(reference)
+                .replace("\"APPROVED\"", "\"DECLINED\"");
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.transactionStatus").value("DECLINED"));
+
+        CardTransaction transaction = transactionRepository
+                .findByTransactionReference(reference)
+                .orElseThrow();
+
+        assertEquals("DECLINED", transaction.getTransactionStatus().name());
+
+        long outboxCount = outboxEventRepository.findAll()
+                .stream()
+                .filter(e -> e.getAggregateId().equals(transaction.getId()))
+                .count();
+
+        assertEquals(0, outboxCount);
 }
+
+    @Test
+    void shouldRollbackTransactionWhenOutboxPersistenceFails() {
+
+        String reference = "TXN-" + UUID.randomUUID();
+
+        CreateTransactionRequest request = new CreateTransactionRequest(
+                reference,
+                UUID.fromString(CUSTOMER_ID),
+                CardNetwork.MASTERCARD,
+                "MERCHANT-1001",
+                "Demo Electronics",
+                new BigDecimal("5000.00"),
+                "INR",
+                TransactionStatus.APPROVED,
+                Instant.parse("2026-12-04T10:00:00Z")
+        );
+
+        doThrow(new RuntimeException("Simulated Outbox database failure"))
+                .when(outboxEventRepository)
+                .save(ArgumentMatchers.any(OutboxEvent.class));
+
+        assertThrows(
+                RuntimeException.class,
+                () -> cardTransactionService.createTransaction(request)
+        );
+
+        assertFalse(
+                transactionRepository.existsByTransactionReference(reference),
+                "Transaction must be rolled back when Outbox persistence fails"
+        );
+    }
+
+}
+

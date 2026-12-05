@@ -1,3 +1,4 @@
+
 spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/intelligent_rewards}
@@ -8,3 +9,33 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: transaction-service-local
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  kafka:
+    topics:
+      transaction-approved: transaction.approved.v1-local
+      reward-calculated: reward.calculated.v1-local
+
+  outbox:
+    enabled: true
+    poll-interval-ms: 5000
+    batch-size: 100
+    lease-seconds: 60
+    max-attempts: 5
+
+management:
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+      probes:
+        enabled: true

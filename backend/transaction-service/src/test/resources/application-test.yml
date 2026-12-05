@@ -12,3 +12,11 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.xml
+
+app:
+  kafka:
+    topics:
+      transaction-approved: transaction.approved.v1-local
+  outbox:
+    enabled: false
+    poll-interval-ms: 60000

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <changeSet id="005-update-reward-status-values" author="vayalai">
+
+        <sql>
+            UPDATE card_transaction
+            SET reward_status = 'APPROVED'
+            WHERE reward_status = 'PROCESSED';
+        </sql>
+
+        <sql>
+            UPDATE card_transaction
+            SET reward_status = 'REJECTED'
+            WHERE reward_status = 'FAILED';
+        </sql>
+
+    </changeSet>
+
+</databaseChangeLog>

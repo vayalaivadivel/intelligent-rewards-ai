@@ -6,6 +6,8 @@
         http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
 
-    <include file="db/changelog/changes/001-create-reward-table.xml"/>
+    <includeAll
+            path="db/changelog/changes"
+            relativeToChangelogFile="false"/>
 
 </databaseChangeLog>

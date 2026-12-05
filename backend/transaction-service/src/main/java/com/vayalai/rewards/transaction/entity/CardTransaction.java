@@ -77,7 +77,9 @@ public class CardTransaction {
         this.transactionTimestamp = transactionTimestamp;
         this.createdAt = Instant.now();
     }
-
+    public void updateRewardStatus(RewardStatus rewardStatus) {
+        this.rewardStatus = rewardStatus;
+    }
     public UUID getId() {
         return id;
     }

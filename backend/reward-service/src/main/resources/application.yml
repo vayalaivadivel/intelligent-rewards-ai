@@ -14,6 +14,23 @@ spring:
       hibernate:
         format_sql: true
 
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+
+    consumer:
+      group-id: reward-service-local
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
 server:
   port: 8082
 
@@ -24,4 +41,20 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: when_authorized
+      show-details: always
+      show-components: always
+      probes:
+        enabled: true
+
+app:
+  kafka:
+    topics:
+      transaction-approved: transaction.approved.v1-local
+      reward-calculated: reward.calculated.v1-local
+
+  outbox:
+    enabled: false
+    poll-interval-ms: 5000
+    batch-size: 100
+    lease-seconds: 60
+    max-attempts: 5

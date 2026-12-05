@@ -2,12 +2,10 @@ spring:
   application:
     name: transaction-service
 
-  # Liquibase database migration
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.xml
 
-  # JPA configuration
   jpa:
     hibernate:
       ddl-auto: validate
@@ -16,11 +14,18 @@ spring:
       hibernate:
         format_sql: true
 
-# Server configuration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: transaction-service-local
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
 server:
   port: 8080
 
-# Actuator health endpoint
 management:
   endpoints:
     web:
@@ -29,3 +34,16 @@ management:
   endpoint:
     health:
       show-details: when_authorized
+
+app:
+  kafka:
+    topics:
+      transaction-approved: transaction.approved.v1-local
+      reward-calculated: reward.calculated.v1-local
+
+  outbox:
+    enabled: false
+    poll-interval-ms: 5000
+    batch-size: 100
+    lease-seconds: 60
+    max-attempts: 5
