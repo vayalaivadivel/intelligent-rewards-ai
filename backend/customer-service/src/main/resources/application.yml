@@ -25,3 +25,11 @@ management:
   endpoint:
     health:
       show-details: when_authorized
+app:
+  kafka:
+    topics:
+      customer-status-changed: customer.status.changed.v1-local
+
+  outbox:
+    polling-interval-ms: 5000
+    max-attempts: 3

@@ -28,6 +28,8 @@ import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.vayalai.rewards.transaction.repository.CustomerRepository;
+import org.junit.jupiter.api.BeforeEach;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -43,13 +45,27 @@ class TransactionServiceApplicationTests {
     private OutboxEventRepository outboxEventRepository;
 
     @Autowired
-    private CardTransactionService cardTransactionService;  
+    private CardTransactionService cardTransactionService;
+
+    @Autowired
+    private CustomerRepository customerRepository;
 
     @Autowired
     private MockMvc mockMvc;
 
     @Test
     void contextLoads() {
+    }
+
+    @BeforeEach
+    void setUpActiveCustomer() {
+        Customer customer = new Customer(
+                UUID.fromString(CUSTOMER_ID),
+                CustomerStatus.ACTIVE,
+                Instant.now()
+        );
+
+        customerRepository.save(customer);
     }
 
     @Test
@@ -283,6 +299,42 @@ class TransactionServiceApplicationTests {
                 transactionRepository.existsByTransactionReference(reference),
                 "Transaction must be rolled back when Outbox persistence fails"
         );
+    }
+
+    @Test
+    void shouldRejectTransactionForInactiveCustomer() throws Exception {
+        Customer customer = customerRepository.findById(
+                UUID.fromString(CUSTOMER_ID)
+        ).orElseThrow();
+
+        customer.updateStatus(CustomerStatus.INACTIVE, Instant.now());
+        customerRepository.save(customer);
+
+        String reference = "TXN-" + UUID.randomUUID();
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(validRequest(reference)))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.message").exists());
+
+        assertFalse(
+                transactionRepository.existsByTransactionReference(reference)
+        );
+    }
+
+    @Test
+    void shouldRejectTransactionForUnknownCustomer() throws Exception {
+        String unknownCustomerId = UUID.randomUUID().toString();
+
+        String request = validRequest("TXN-" + UUID.randomUUID())
+                .replace(CUSTOMER_ID, unknownCustomerId);
+
+        mockMvc.perform(post("/api/v1/transactions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.message").exists());
     }
 
 }

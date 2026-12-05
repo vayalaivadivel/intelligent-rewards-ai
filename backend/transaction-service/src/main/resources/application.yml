@@ -40,6 +40,7 @@ app:
     topics:
       transaction-approved: transaction.approved.v1-local
       reward-calculated: reward.calculated.v1-local
+      customer-status-changed: customer.status.changed.v1-local
 
   outbox:
     enabled: false

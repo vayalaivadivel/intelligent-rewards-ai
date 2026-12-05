@@ -2,6 +2,7 @@ package com.vayalai.rewards.customer.controller;
 
 import com.vayalai.rewards.customer.dto.CreateCustomerRequest;
 import com.vayalai.rewards.customer.dto.CustomerResponse;
+import com.vayalai.rewards.customer.dto.UpdateCustomerStatusRequest;
 import com.vayalai.rewards.customer.service.CustomerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -56,6 +57,17 @@ public class CustomerController {
 
         return ResponseEntity.ok(
                 customerService.getCustomerByReference(customerReference)
+        );
+    }
+
+    @PatchMapping("/{id}/status")
+    @Operation(summary = "Update customer status")
+    public ResponseEntity<CustomerResponse> updateCustomerStatus(
+            @PathVariable UUID id,
+            @Valid @RequestBody UpdateCustomerStatusRequest request) {
+
+        return ResponseEntity.ok(
+                customerService.updateCustomerStatus(id, request)
         );
     }
 }

@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.vayalai.rewards.transaction.exception.CustomerNotEligibleException;
 
 import java.time.Instant;
 import java.util.Map;
@@ -23,6 +24,16 @@ public class GlobalExceptionHandler {
             TransactionNotFoundException exception) {
 
         return buildResponse(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler(CustomerNotEligibleException.class)
+    public ResponseEntity<Map<String, Object>> handleCustomerNotEligible(
+            CustomerNotEligibleException exception) {
+
+        return buildResponse(
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                exception.getMessage()
+        );
     }
 
     private ResponseEntity<Map<String, Object>> buildResponse(

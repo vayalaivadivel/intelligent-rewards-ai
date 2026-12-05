@@ -1,10 +1,16 @@
 spring:
   datasource:
     url: ${CUSTOMER_DB_URL:jdbc:postgresql://localhost:5432/intelligent_rewards_customer}
-    username: rewards_customer_app
+    username: ${CUSTOMER_DB_USERNAME:rewards_customer_app}
     password: vadivel
     driver-class-name: org.postgresql.Driver
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
