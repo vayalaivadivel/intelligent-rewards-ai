@@ -1,0 +1,398 @@
+# INTELLIGENT REWARDS
+## Customer Rewards and Loyalty Program Policy
+
+**Document ID:** IR-REW-POL-001  
+**Version:** 1.0  
+**Effective Date:** 01 January 2026  
+**Document Type:** Rewards Policy  
+**Department:** Customer Loyalty and Rewards Management  
+**Status:** Active
+
+---
+
+## 1. Introduction
+
+The Intelligent Rewards Program is a customer loyalty initiative designed to reward eligible customers for their purchases and engagement with participating merchants.
+
+The program allows registered customers to accumulate reward points through eligible debit card and credit card transactions. Customers can redeem accumulated points for vouchers, cashback benefits, merchandise, and other rewards available through the Intelligent Rewards platform.
+
+This policy defines the rules governing reward point accumulation, transaction eligibility, redemption, expiry, refunds, customer membership levels, and account management.
+
+## 2. Customer Eligibility and Registration
+
+Customers must have an active and eligible payment card issued by a participating financial institution.
+
+Supported payment card networks include:
+
+- Visa
+- Mastercard
+- American Express
+
+Customers must complete registration on the Intelligent Rewards platform before participating in the rewards program.
+
+Each customer account must be associated with a valid customer identifier and at least one eligible payment card.
+
+Customers are responsible for maintaining accurate personal information and ensuring that their registered payment cards remain active.
+
+A customer may register multiple eligible payment cards under one Intelligent Rewards account, subject to program restrictions.
+
+## 3. Reward Point Accumulation
+
+Customers earn reward points when they complete eligible purchases using their registered payment cards.
+
+The standard reward earning rule is:
+
+**10 reward points for every INR 100 spent.**
+
+For example:
+
+- Purchase amount: INR 100
+- Reward points earned: 10
+
+- Purchase amount: INR 500
+- Reward points earned: 50
+
+- Purchase amount: INR 1,000
+- Reward points earned: 100
+
+Reward points are calculated based on the eligible transaction amount after excluding applicable taxes, fees, and non-eligible charges where required by the participating merchant's program rules.
+
+Transactions below INR 100 do not qualify for standard reward points unless a promotional campaign specifies otherwise.
+
+Reward points are calculated using the eligible transaction amount. Any fractional points are rounded down to the nearest whole number.
+
+## 4. Eligible Transactions
+
+The following transactions are generally eligible for reward point accumulation:
+
+1. Retail purchases at participating merchants.
+2. Online shopping transactions.
+3. Restaurant and dining transactions.
+4. Travel and hotel bookings.
+5. Grocery purchases.
+6. Entertainment and lifestyle purchases.
+
+Transactions must be successfully authorized and settled before reward points are credited.
+
+The following transactions are excluded from standard reward point accumulation:
+
+1. ATM cash withdrawals.
+2. Cash advances.
+3. Balance transfers.
+4. Card-to-card fund transfers.
+5. Reversed transactions.
+6. Declined transactions.
+7. Cancelled purchases.
+8. Transactions identified as fraudulent.
+9. Fees, penalties, and interest charges.
+
+The Intelligent Rewards platform evaluates transaction eligibility using transaction status, merchant information, payment card details, transaction category, and applicable campaign rules.
+
+## 5. Reward Point Credit Processing
+
+Reward points are generally credited after successful transaction settlement and validation.
+
+The platform receives transaction information from participating payment processing systems and evaluates the transaction against the applicable rewards configuration.
+
+The transaction processing workflow includes:
+
+1. Transaction ingestion.
+2. Customer identification.
+3. Payment card validation.
+4. Merchant eligibility verification.
+5. Transaction status validation.
+6. Reward calculation.
+7. Reward ledger update.
+8. Customer notification.
+
+Duplicate transaction events must not result in duplicate reward credits.
+
+The platform uses transaction identifiers and idempotency controls to prevent multiple reward credits for the same eligible transaction.
+
+Customers can view their earned points and transaction history through the Intelligent Rewards portal.
+
+## 6. Membership Tiers
+
+The Intelligent Rewards Program supports three customer membership tiers.
+
+### 6.1 Silver Membership
+
+Silver is the default membership level for newly registered eligible customers.
+
+Benefits include:
+
+- Standard reward accumulation rate.
+- Access to available reward vouchers.
+- Reward transaction history.
+- Access to promotional campaigns.
+
+The standard earning rate is 10 points per INR 100 spent.
+
+### 6.2 Gold Membership
+
+Gold membership is available to customers who accumulate at least 25,000 eligible reward points within the applicable membership assessment period.
+
+Gold membership benefits include:
+
+- Standard reward accumulation.
+- Additional 10% reward points on eligible purchases.
+- Access to selected exclusive campaigns.
+- Priority customer support.
+
+For example, a transaction that normally earns 100 points earns 110 points for an eligible Gold member.
+
+### 6.3 Platinum Membership
+
+Platinum membership is available to customers who accumulate at least 100,000 eligible reward points within the applicable membership assessment period.
+
+Platinum membership benefits include:
+
+- Standard reward accumulation.
+- Additional 25% reward points on eligible purchases.
+- Exclusive reward campaigns.
+- Priority redemption access.
+- Premium customer support.
+
+For example, a transaction that normally earns 100 points earns 125 points for an eligible Platinum member.
+
+Membership levels are evaluated according to the program's membership assessment rules.
+
+The platform must apply the membership level that is active and valid at the time of the eligible transaction.
+
+## 7. Reward Point Redemption
+
+Customers can redeem available reward points through the Intelligent Rewards platform.
+
+Supported redemption categories include:
+
+1. Shopping vouchers.
+2. Restaurant vouchers.
+3. Travel vouchers.
+4. Entertainment vouchers.
+5. Cashback offers.
+6. Merchandise rewards.
+
+The minimum redemption requirement is 500 reward points unless a specific reward campaign defines a different minimum.
+
+The redemption process includes:
+
+1. Customer selects an available reward.
+2. Platform validates the customer account.
+3. Platform checks the available reward point balance.
+4. Platform validates reward eligibility.
+5. Platform deducts the required points.
+6. Platform creates a redemption transaction.
+7. Platform generates the applicable voucher or reward confirmation.
+
+Reward point balances must be updated atomically to prevent concurrent redemption requests from using the same points multiple times.
+
+A successful redemption must generate a unique redemption reference.
+
+Customers can view their redemption history through the portal.
+
+## 8. Reward Point Expiry
+
+Reward points remain valid for 12 months from the date they are credited to the customer's account.
+
+For example, reward points credited on 15 January 2026 will expire on 15 January 2027, subject to the applicable expiry processing rules.
+
+Expired reward points cannot normally be redeemed.
+
+The platform must maintain the credit date and expiry date for each reward point allocation.
+
+Reward point expiry processing must:
+
+1. Identify point allocations reaching their expiry date.
+2. Calculate the remaining unredeemed points.
+3. Update the available reward balance.
+4. Record the expiry transaction in the reward ledger.
+5. Notify the customer where applicable.
+
+The platform must maintain an audit record of expired points.
+
+## 9. Refunds, Reversals, and Cancellations
+
+When an eligible purchase is refunded or reversed, the corresponding reward points must be adjusted.
+
+If reward points were already credited for the original purchase, the platform must reverse the associated points.
+
+For example:
+
+- Original purchase: INR 1,000.
+- Reward points credited: 100.
+- Full refund amount: INR 1,000.
+- Reward points reversed: 100.
+
+For partial refunds, the platform must calculate the corresponding reward point adjustment based on the refunded eligible transaction amount.
+
+If the customer has already redeemed the points, the platform must apply the configured reward adjustment and account recovery rules.
+
+A reversed or cancelled transaction must not generate additional reward points.
+
+All refund and reversal adjustments must maintain a reference to the original transaction.
+
+## 10. Promotional Campaigns and Bonus Points
+
+The Intelligent Rewards platform supports promotional campaigns that provide additional reward points for qualifying transactions.
+
+Examples include:
+
+- Double reward points on selected weekends.
+- Additional points for purchases above INR 5,000.
+- Bonus points for transactions at selected merchants.
+- Seasonal shopping campaigns.
+- New customer registration rewards.
+- Special travel and dining promotions.
+
+Each campaign must define:
+
+1. Campaign identifier.
+2. Campaign name.
+3. Campaign start date.
+4. Campaign end date.
+5. Eligible customer segments.
+6. Eligible merchant categories.
+7. Minimum transaction amount.
+8. Bonus point calculation rules.
+9. Maximum bonus points per customer.
+10. Campaign status.
+
+Campaign rules must be validated before additional reward points are credited.
+
+Multiple campaigns may apply to the same transaction only when the campaign configuration explicitly permits it.
+
+## 11. Customer Account and Reward Balance
+
+The Intelligent Rewards platform maintains a reward ledger for every registered customer.
+
+The reward ledger records:
+
+- Reward points earned.
+- Bonus points credited.
+- Reward points redeemed.
+- Reward points expired.
+- Reward points reversed.
+- Manual reward adjustments.
+
+The available reward point balance is calculated using the customer's reward ledger transactions.
+
+Every reward ledger transaction must have a unique reference identifier.
+
+The platform must maintain an audit trail for all balance adjustments.
+
+Customers must be able to view their available reward balance and historical reward transactions.
+
+## 12. Fraud Prevention and Transaction Monitoring
+
+The Intelligent Rewards platform monitors transactions to identify suspicious reward accumulation and redemption activities.
+
+Potentially suspicious activities include:
+
+- Duplicate transaction submissions.
+- Unusual transaction frequency.
+- Repeated transaction reversals.
+- Abnormal reward redemption patterns.
+- Transactions associated with blocked or restricted accounts.
+- Transactions identified as fraudulent by participating payment systems.
+
+The platform may temporarily suspend reward crediting or redemption activities when suspicious behavior is detected.
+
+Fraud-related decisions must be recorded for audit and investigation purposes.
+
+## 13. Customer Notifications
+
+The Intelligent Rewards platform may send notifications for the following events:
+
+1. Successful reward point credit.
+2. Successful reward redemption.
+3. Reward point expiry reminders.
+4. Membership tier upgrades.
+5. Promotional campaign announcements.
+6. Reward point reversals.
+7. Account-related security events.
+
+Notifications may be delivered through email, SMS, mobile application notifications, or other configured communication channels.
+
+Notification delivery failures must not result in duplicate reward transactions.
+
+## 14. Data Management and Audit
+
+The platform maintains customer, transaction, reward, and redemption records for operational and audit purposes.
+
+All reward-related activities must be traceable to their originating customer and transaction wherever applicable.
+
+The system must maintain:
+
+- Transaction identifiers.
+- Customer identifiers.
+- Payment card references.
+- Merchant identifiers.
+- Reward calculation details.
+- Reward ledger entries.
+- Redemption references.
+- Campaign references.
+- Creation and modification timestamps.
+
+Sensitive payment card information must be handled according to applicable payment security requirements.
+
+The platform must not store sensitive authentication information such as card PINs or CVV values.
+
+## 15. Policy Changes and Governance
+
+The Intelligent Rewards Program may update its earning rates, redemption rules, membership requirements, and promotional campaign conditions.
+
+Changes must be approved by the authorized rewards program administrators.
+
+The platform must maintain the effective dates and version history of policy configurations.
+
+Customers must be informed of material changes through the configured communication channels.
+
+## 16. Frequently Asked Questions
+
+**Q1. How many reward points do I earn for INR 1,000 spent?**
+
+A customer earns 100 standard reward points for an eligible INR 1,000 purchase.
+
+**Q2. Do ATM withdrawals earn reward points?**
+
+No. ATM cash withdrawals are excluded from standard reward accumulation.
+
+**Q3. When are reward points credited?**
+
+Reward points are generally credited after successful transaction settlement and eligibility validation.
+
+**Q4. How long are reward points valid?**
+
+Reward points are valid for 12 months from their credit date.
+
+**Q5. What happens when I return a purchased item?**
+
+The platform reverses the reward points associated with the refunded transaction.
+
+**Q6. What is the minimum redemption requirement?**
+
+The standard minimum redemption requirement is 500 reward points.
+
+**Q7. What additional benefits does Gold membership provide?**
+
+Gold members receive an additional 10% reward points on eligible purchases, selected exclusive campaigns, and priority customer support.
+
+**Q8. What additional benefits does Platinum membership provide?**
+
+Platinum members receive an additional 25% reward points on eligible purchases, exclusive campaigns, priority redemption access, and premium customer support.
+
+**Q9. Can I register multiple payment cards?**
+
+Yes. Customers may register multiple eligible payment cards under one Intelligent Rewards account, subject to program restrictions.
+
+**Q10. Can the same transaction earn points multiple times?**
+
+No. Duplicate transaction events must not generate duplicate reward credits.
+
+---
+
+**End of Document**
+
+Document ID: IR-REW-POL-001  
+Version: 1.0  
+Owner: Intelligent Rewards Program Management

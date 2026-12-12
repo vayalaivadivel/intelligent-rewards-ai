@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local Liquibase configuration (may contain DB credentials)
+liquibase.local.properties
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+liquibase.test.local.properties
