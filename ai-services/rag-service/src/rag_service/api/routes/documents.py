@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, Depends, File, UploadFile
 from sqlalchemy.orm import Session
 
@@ -7,7 +6,6 @@ from rag_service.schemas.document import DocumentUploadResponse
 from rag_service.services.document_processing_service import (
     process_document_upload,
 )
-
 
 router = APIRouter(
     prefix="/api/v1/documents",
