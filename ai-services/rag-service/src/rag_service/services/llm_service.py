@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 class LLMService:
+    """Generic LLM service for application-wide text generation."""
 
     def __init__(self):
         settings = get_settings()
@@ -19,12 +20,55 @@ class LLMService:
         self.model = settings.llm_model
         self.max_output_tokens = settings.llm_max_output_tokens
 
+    def generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+    ) -> str:
+        """Generate text using the configured LLM."""
+
+        if not system_prompt or not system_prompt.strip():
+            raise ValueError("System prompt cannot be empty")
+
+        if not user_prompt or not user_prompt.strip():
+            raise ValueError("User prompt cannot be empty")
+
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=[
+                {
+                    "role": "system",
+                    "content": system_prompt,
+                },
+                {
+                    "role": "user",
+                    "content": user_prompt,
+                },
+            ],
+            max_completion_tokens=self.max_output_tokens,
+            temperature=0.2,
+        )
+
+        answer = response.choices[0].message.content
+
+        if not answer:
+            raise RuntimeError("LLM returned an empty response")
+
+        logger.info(
+            "LLM response generated | model=%s input_tokens=%s output_tokens=%s",
+            self.model,
+            response.usage.prompt_tokens if response.usage else None,
+            response.usage.completion_tokens if response.usage else None,
+        )
+
+        return answer.strip()
+
     def generate_answer(
         self,
         question: str,
         context: str,
     ) -> str:
-        """Generate an answer using the supplied retrieved context."""
+        """Generate a rewards policy answer using retrieved context."""
 
         if not question or not question.strip():
             raise ValueError("Question cannot be empty")
@@ -59,35 +103,10 @@ Customer Question:
 Provide an answer based only on the rewards policy context.
 """
 
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_prompt,
-                },
-                {
-                    "role": "user",
-                    "content": user_prompt,
-                },
-            ],
-            max_completion_tokens=self.max_output_tokens,
-            temperature=0.2,
+        return self.generate(
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
         )
-
-        answer = response.choices[0].message.content
-
-        if not answer:
-            raise RuntimeError("LLM returned an empty response")
-
-        logger.info(
-            "LLM answer generated | model=%s input_tokens=%s output_tokens=%s",
-            self.model,
-            response.usage.prompt_tokens if response.usage else None,
-            response.usage.completion_tokens if response.usage else None,
-        )
-
-        return answer.strip()
 
 
 llm_service = LLMService()

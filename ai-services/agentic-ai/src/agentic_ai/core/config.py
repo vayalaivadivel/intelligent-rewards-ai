@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "Intelligent Rewards AI - Rewards Agent"
+    app_name: str = "Intelligent Rewards AI - Agentic AI"
     app_version: str = "0.1.0"
     environment: str = "local"
 
@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     rag_service_url: str = "http://localhost:8003"
+    customer_service_url: str = "http://localhost:8081"
+    transaction_service_url: str = "http://localhost:8080"
+    reward_service_url: str = "http://localhost:8082"
     openai_api_key: str
     llm_model: str = "gpt-4.1-mini"
 

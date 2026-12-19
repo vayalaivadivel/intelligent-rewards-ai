@@ -18,7 +18,9 @@ from rag_service.api.routes.semantic_search import (
 from rag_service.core.logging import configure_logging
 from rag_service.core.middleware import request_id_middleware
 
-
+from rag_service.api.routes.customer_profile import (
+    router as customer_profile_router,
+)
 configure_logging()
 
 logger = logging.getLogger(__name__)
@@ -60,6 +62,10 @@ app.middleware("http")(request_id_middleware)
 app.include_router(documents_router)
 app.include_router(semantic_search_router)
 app.include_router(rag_router)
+from rag_service.api.routes.llm import router as llm_router
+
+app.include_router(llm_router)
+app.include_router(customer_profile_router)
 
 @app.get("/health", tags=["Health"])
 async def health_check():

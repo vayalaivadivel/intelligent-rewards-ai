@@ -40,4 +40,12 @@ crash.log
 
 # OS
 .DS_Store
-Thumbs.db
+
+
+# Local runtime logs
+logs/
+
+# Python test coverage
+.coverage
+**/.coverage
+htmlcov/Thumbs.db
